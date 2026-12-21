@@ -17,6 +17,8 @@ Microsoft Foundry のリアルタイム音声・映像マルチモーダルモ�
 
 ![自動車保険コンシェルジュ「あおい」の画面](./docs/images/insurance-concierge.png)
 
+- **デモ動画（音声付き MP4）**: [01_insurance_demo.mp4 を再生・ダウンロード（GitHub Releases）](https://github.com/shitada/gpt-live-foundry-demos/releases/download/demo-videos/01_insurance_demo.mp4)
+
 ### 2. RetailPulse BI データアナリスト「ハルカ」（`apps/bi-copilot`）
 - **体験内容**: Power BI 風の経営ダッシュボードを画面共有しながら、「11月に急落している原因をチャネル別に分解して積み上げ棒グラフにして」「業務メモや欠品ログを調べて」と声で指示すると、AI がツール呼び出しでダッシュボードを自動操作しインサイトを解説します。
 - **特徴**:
@@ -24,6 +26,8 @@ Microsoft Foundry のリアルタイム音声・映像マルチモーダルモ�
   - 画面上のスライサー・グラフ種別・分解軸・ハイライト月がリアルタイム連動
 
 ![RetailPulse BI「ハルカ」の画面](./docs/images/bi-copilot.png)
+
+- **デモ動画（音声付き MP4）**: [02_bi_copilot_demo.mp4 を再生・ダウンロード（GitHub Releases）](https://github.com/shitada/gpt-live-foundry-demos/releases/download/demo-videos/02_bi_copilot_demo.mp4)
 
 ### 3. エアナビ・ライブ「そら」（`apps/ac-camera-helper`）
 - **体験内容**: スマートフォンの背面カメラで家庭用・業務用エアコンのリモコンや本体のランプ点滅・エラーコードを映しながら、声で 1 ステップずつ操作・トラブル対処の案内を受けられるモバイル向けデモです。
@@ -35,6 +39,8 @@ Microsoft Foundry のリアルタイム音声・映像マルチモーダルモ�
 <p align="center">
   <img src="./docs/images/ac-camera-helper.png" alt="エアナビ・ライブ「そら」のモバイル画面" width="320" />
 </p>
+
+- **デモ動画（音声付き MP4）**: [03_ac_helper_demo.mp4 を再生・ダウンロード（GitHub Releases）](https://github.com/shitada/gpt-live-foundry-demos/releases/download/demo-videos/03_ac_helper_demo.mp4)
 
 ---
 
