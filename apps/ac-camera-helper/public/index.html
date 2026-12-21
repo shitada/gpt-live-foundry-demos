@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>エアナビ・ライブ｜エアコン専用カメラ＆音声サポート（GPT-Live-1.2）</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="app-stage">
+    <!-- Full-screen Live Camera Feed -->
+    <video id="cameraVideo" class="camera-video hidden" autoplay muted playsinline></video>
+
+    <!-- Viewfinder Corners (shown while camera active) -->
+    <div id="viewfinder" class="viewfinder hidden" aria-hidden="true">
+      <span class="vf-corner tl"></span>
+      <span class="vf-corner tr"></span>
+      <span class="vf-corner bl"></span>
+      <span class="vf-corner br"></span>
+      <div class="vf-hint">リモコン・ランプ・型番を枠内に映してください</div>
+    </div>
+
+    <!-- Top Floating HUD -->
+    <header class="top-hud">
+      <div class="hud-brand">
+        <div class="sora-avatar" id="soraAvatar" aria-hidden="true">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="soraBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#DDF4FF"/>
+                <stop offset="100%" stop-color="#E2F8F0"/>
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="58" fill="url(#soraBg)"/>
+            <path d="M25 60 C25 28 42 16 60 16 C78 16 95 28 95 60 L92 92 C84 100 36 100 28 92 Z" fill="#433834"/>
+            <path d="M24 112 C28 90 42 84 60 84 C78 84 92 90 96 112 Z" fill="#0EA5E9"/>
+            <path d="M49 84 L60 100 L71 84 Z" fill="#FFFFFF"/>
+            <rect x="53" y="72" width="14" height="15" rx="6" fill="#FCD9C5"/>
+            <ellipse cx="60" cy="56" rx="21" ry="23" fill="#FDE2D2"/>
+            <path d="M37 49 C40 30 52 24 64 25 C77 26 83 36 83 50 C75 41 67 38 59 39 C50 40 43 44 37 49 Z" fill="#433834"/>
+            <circle cx="51" cy="56" r="2.6" fill="#2E221F"/>
+            <circle cx="69" cy="56" r="2.6" fill="#2E221F"/>
+            <circle cx="52" cy="55" r="0.9" fill="#FFFFFF"/>
+            <circle cx="70" cy="55" r="0.9" fill="#FFFFFF"/>
+            <ellipse cx="44" cy="61" rx="3.8" ry="2" fill="#F4A29E" opacity="0.5"/>
+            <ellipse cx="76" cy="61" rx="3.8" ry="2" fill="#F4A29E" opacity="0.5"/>
+            <path d="M53 65 Q60 71 67 65" stroke="#C96A5B" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="hud-title">エアナビ・ライブ <span class="hud-sub-tag">案内役：そら</span></div>
+          <div class="hud-status" id="statusText">待機中・カメラで映して相談できます</div>
+        </div>
+      </div>
+      <div class="hud-badge" id="thinkingBadge">
+        <span class="pulse-dot"></span>
+        <span id="thinkingBadgeText">確認中…</span>
+      </div>
+    </header>
+
+    <!-- PRE-CALL SETUP SCREEN -->
+    <main id="setupScreen" class="setup-screen">
+      <div class="setup-card">
+        <div class="setup-hero">
+          <span class="hero-pill">家庭用リモコン ／ 業務用壁付けリモコン対応</span>
+          <h1>エアコンを映しながら<br />声で1ステップずつ解決</h1>
+          <p>リモコンのボタン、本体のランプ点滅、エラーコード、フィルター掃除方法などをカメラで見せながら相談できます。</p>
+        </div>
+
+        <div class="option-block">
+          <span class="option-label">エアコンのタイプ</span>
+          <div class="seg-group" role="radiogroup" aria-label="エアコンのタイプ">
+            <label class="seg-btn">
+              <input type="radio" name="acMode" value="auto" checked />
+              <span>自動判別</span>
+            </label>
+            <label class="seg-btn">
+              <input type="radio" name="acMode" value="home" />
+              <span>家庭用</span>
+            </label>
+            <label class="seg-btn">
+              <input type="radio" name="acMode" value="commercial" />
+              <span>業務用（壁付け）</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="option-block">
+          <span class="option-label">話し方・待ち時間</span>
+          <div class="seg-group seg-2" role="radiogroup" aria-label="話し方">
+            <label class="seg-btn">
+              <input type="radio" name="paceMode" value="slow" checked />
+              <span>ゆっくり丁寧（推奨）</span>
+            </label>
+            <label class="seg-btn">
+              <input type="radio" name="paceMode" value="normal" />
+              <span>標準テンポ</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="button" class="btn-start-main" id="startCameraBtn">
+          📷 背面カメラ＋音声で相談をはじめる
+        </button>
+        <button type="button" class="btn-start-sub" id="startVoiceOnlyBtn">
+          🎙️ 音声のみで相談をはじめる
+        </button>
+
+        <div class="example-chips">
+          <span>「この点滅ランプ何？」</span>
+          <span>「タイマーを解除したい」</span>
+          <span>「冷えが悪い原因は？」</span>
+          <span>「業務用の集中管理って何？」</span>
+        </div>
+
+        <div id="setupErrorBox" class="error-box hidden"></div>
+
+        <!-- QR code shown on desktop screens to jump to iPhone -->
+        <div class="qr-card" id="qrCard">
+          <div id="qrCodeBox" class="qr-box"></div>
+          <div class="qr-info">
+            <strong>📱 iPhone でそのまま試す</strong>
+            <p>iPhone のカメラでこの QR コードを読み取り、Safari で開くと背面カメラですぐ体験できます。</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ACTIVE CALL OVERLAYS -->
+    <div id="activeOverlays" class="active-overlays hidden">
+      <!-- Step Guidance Card (populated by AI show_step_card tool) -->
+      <div id="stepCard" class="step-card hidden">
+        <div class="step-card-head">
+          <span class="step-badge" id="stepCardNum">STEP 1</span>
+          <button type="button" class="step-close" id="closeStepCardBtn" aria-label="閉じる">✕</button>
+        </div>
+        <div class="step-card-title" id="stepCardTitle"></div>
+        <div class="step-card-detail" id="stepCardDetail"></div>
+        <div class="step-card-caution hidden" id="stepCardCaution"></div>
+      </div>
+
+      <!-- Live Captions -->
+      <div id="captionBox" class="caption-box">
+        <div id="captionList" class="caption-list"></div>
+      </div>
+
+      <div id="activeErrorBox" class="error-box error-float hidden"></div>
+
+      <!-- Bottom Control Dock -->
+      <div class="control-dock">
+        <button type="button" class="dock-btn" id="muteBtn">
+          <span class="dock-icon">🎙️</span>
+          <span class="dock-lbl">ミュート</span>
+        </button>
+        <button type="button" class="dock-btn" id="flipCamBtn">
+          <span class="dock-icon">🔄</span>
+          <span class="dock-lbl">カメラ切替</span>
+        </button>
+        <button type="button" class="dock-btn" id="torchBtn">
+          <span class="dock-icon">🔦</span>
+          <span class="dock-lbl">ライト</span>
+        </button>
+        <button type="button" class="dock-btn active" id="captionToggleBtn">
+          <span class="dock-icon">💬</span>
+          <span class="dock-lbl">字幕ON</span>
+        </button>
+        <button type="button" class="dock-btn dock-end" id="endBtn">
+          <span class="dock-icon">⏹</span>
+          <span class="dock-lbl">終了</span>
+        </button>
+      </div>
+    </div>
+
+    <audio id="remoteAudio" autoplay playsinline></audio>
+  </div>
+
+  <script src="/ac-knowledge.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

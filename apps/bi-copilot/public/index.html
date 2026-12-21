@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetailPulse BI｜音声×画面共有 AIデータアナリスト デモ（GPT-Live-1.2）</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="bi-header">
+    <div class="bi-brand">
+      <span class="bi-logo" aria-hidden="true">📊</span>
+      <div>
+        <div class="bi-title">RetailPulse BI — EC・小売 経営ダッシュボード（2026年度）</div>
+        <div class="bi-sub">Power BI 風インタラクティブ分析 × GPT-Live-1.2 音声グラフ操作デモ</div>
+      </div>
+    </div>
+    <div class="preset-bar">
+      <span class="preset-label">デモ視点:</span>
+      <button type="button" class="preset-btn" data-preset="overview">全体概況</button>
+      <button type="button" class="preset-btn" data-preset="nov_drop">11月急落の原因</button>
+      <button type="button" class="preset-btn" data-preset="kansai_margin">関西の粗利悪化</button>
+      <button type="button" class="preset-btn" data-preset="app_growth">アプリ成長</button>
+    </div>
+  </header>
+
+  <!-- AI Operation Toast -->
+  <div class="ai-action-toast hidden" id="aiActionToast">
+    <span class="toast-spark">✨</span>
+    <span id="aiActionToastText">AIがダッシュボードを操作しました</span>
+  </div>
+
+  <div class="bi-shell">
+    <!-- LEFT SLICER PANE -->
+    <aside class="slicer-pane" aria-label="フィルター・スライサー">
+      <div class="slicer-head">
+        <h2>スライサー（絞込）</h2>
+        <button type="button" class="reset-link" id="resetFiltersBtn">リセット</button>
+      </div>
+
+      <label class="slicer-group">
+        <span>表示指標（KPI）</span>
+        <select id="metricSelect">
+          <option value="sales" selected>売上高（万円）</option>
+          <option value="profit">粗利額（万円）</option>
+          <option value="marginRate">粗利率（%）</option>
+          <option value="orders">注文数（件）</option>
+        </select>
+      </label>
+
+      <label class="slicer-group">
+        <span>期間</span>
+        <select id="periodSelect">
+          <option value="all" selected>通年（1〜12月）</option>
+          <option value="h1">上半期（1〜6月）</option>
+          <option value="h2">下半期（7〜12月）</option>
+          <option value="q4">Q4（10〜12月）</option>
+          <option value="m11">11月単月</option>
+        </select>
+      </label>
+
+      <label class="slicer-group">
+        <span>地域</span>
+        <select id="regionSelect">
+          <option value="all" selected>すべての地域</option>
+          <option value="関東">関東</option>
+          <option value="関西">関西</option>
+          <option value="中部">中部</option>
+          <option value="九州">九州</option>
+        </select>
+      </label>
+
+      <label class="slicer-group">
+        <span>チャネル</span>
+        <select id="channelSelect">
+          <option value="all" selected>すべてのチャネル</option>
+          <option value="オンライン">オンライン</option>
+          <option value="直営店舗">直営店舗</option>
+          <option value="アプリ">アプリ</option>
+        </select>
+      </label>
+
+      <label class="slicer-group">
+        <span>商品カテゴリ</span>
+        <select id="categorySelect">
+          <option value="all" selected>すべてのカテゴリ</option>
+          <option value="家電・ガジェット">家電・ガジェット</option>
+          <option value="アパレル">アパレル</option>
+          <option value="日用品">日用品</option>
+          <option value="食品・飲料">食品・飲料</option>
+        </select>
+      </label>
+
+      <hr class="slicer-divider" />
+
+      <div class="slicer-head">
+        <h2>メイングラフ設定</h2>
+      </div>
+
+      <label class="slicer-group">
+        <span>グラフ種別</span>
+        <select id="chartTypeSelect">
+          <option value="line" selected>折れ線グラフ</option>
+          <option value="bar">棒グラフ</option>
+          <option value="stacked_bar">積み上げ棒グラフ</option>
+        </select>
+      </label>
+
+      <label class="slicer-group">
+        <span>分解軸（系列）</span>
+        <select id="groupBySelect">
+          <option value="none" selected>なし（合計）</option>
+          <option value="channel">チャネル別</option>
+          <option value="region">地域別</option>
+          <option value="category">カテゴリ別</option>
+        </select>
+      </label>
+
+      <div class="voice-prompts-box">
+        <strong>🎙️ 声で試せるコマンド例</strong>
+        <ul>
+          <li>「11月に急落してる原因を見たいから、チャネル別に分解して積み上げ棒グラフにして」</li>
+          <li>「関東のオンラインだけに絞って、カテゴリ別に分解して」</li>
+          <li>「その11月の業務メモや欠品ログを調べて」</li>
+          <li>「関西の粗利率の推移を折れ線で見せて」</li>
+          <li>「元に戻して全体を見せて」</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- MAIN BI CANVAS -->
+    <main class="bi-canvas">
+      <!-- KPI ROW -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">総売上高</div>
+          <div class="kpi-value" id="kpiSales">-</div>
+          <div class="kpi-sub" id="kpiSalesSub">-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">総粗利額</div>
+          <div class="kpi-value" id="kpiProfit">-</div>
+          <div class="kpi-sub" id="kpiProfitSub">-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">平均粗利率</div>
+          <div class="kpi-value" id="kpiMargin">-</div>
+          <div class="kpi-sub" id="kpiMarginSub">-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">総注文数</div>
+          <div class="kpi-value" id="kpiOrders">-</div>
+          <div class="kpi-sub" id="kpiOrdersSub">-</div>
+        </div>
+      </section>
+
+      <!-- MAIN TREND CHART -->
+      <section class="viz-card" id="mainChartCard">
+        <div class="viz-head">
+          <div>
+            <h3 id="mainChartTitle">月次トレンド：売上高（合計）</h3>
+            <p class="viz-sub" id="activeFilterSummary">フィルター：通年 / 全地域 / 全チャネル / 全カテゴリ</p>
+          </div>
+          <span class="anomaly-pill" id="anomalyPill">⚠️ 11月に急落を検知</span>
+        </div>
+        <div class="chart-box chart-box-lg">
+          <canvas id="mainChart"></canvas>
+        </div>
+      </section>
+
+      <!-- SECONDARY CHARTS -->
+      <section class="viz-grid-2">
+        <div class="viz-card" id="rankingChartCard">
+          <div class="viz-head">
+            <div>
+              <h3 id="rankingChartTitle">カテゴリ別ランキング（売上高）</h3>
+              <p class="viz-sub">音声で「地域別／チャネル別」「粗利率」に切替可能</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="rankingChart"></canvas>
+          </div>
+        </div>
+
+        <div class="viz-card">
+          <div class="viz-head">
+            <div>
+              <h3 id="shareChartTitle">チャネル別 構成比（売上高）</h3>
+              <p class="viz-sub">選択中のフィルター条件に基づく内訳</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="shareChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOTES / INSIGHT LOG -->
+      <section class="viz-card notes-card">
+        <div class="viz-head">
+          <div>
+            <h3>関連する社内業務メモ・インサイトログ</h3>
+            <p class="viz-sub">AIアナリストがツールで照会した異常要因・施策メモが表示されます</p>
+          </div>
+        </div>
+        <div id="notesList" class="notes-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FLOATING AI ANALYST WIDGET (HARUKA) -->
+  <div class="ai-widget" id="aiWidget">
+    <div class="ai-launcher" id="aiLauncher">
+      <div class="ai-bubble">
+        画面を見ながらグラフ操作も<br />お手伝いしますよ📊
+      </div>
+      <button type="button" class="ai-fab" id="openAiPanelBtn">
+        <span class="avatar-sm" aria-hidden="true">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="harukaBgSm" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#E3F2FD"/>
+                <stop offset="100%" stop-color="#FFF3D6"/>
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="58" fill="url(#harukaBgSm)"/>
+            <path d="M26 60 C26 28 42 16 60 16 C78 16 94 28 94 60 L90 88 C82 96 38 96 30 88 Z" fill="#2D3142"/>
+            <path d="M24 112 C28 90 42 84 60 84 C78 84 92 90 96 112 Z" fill="#1E3A5F"/>
+            <path d="M49 84 L60 100 L71 84 Z" fill="#FFFFFF"/>
+            <rect x="53" y="72" width="14" height="15" rx="6" fill="#FCD9C5"/>
+            <ellipse cx="60" cy="56" rx="21" ry="23" fill="#FDE2D2"/>
+            <path d="M38 48 C41 30 53 24 65 25 C77 26 83 36 83 49 C74 41 67 38 59 39 C51 40 44 43 38 48 Z" fill="#2D3142"/>
+            <!-- Glasses -->
+            <rect x="42" y="51" width="15" height="10" rx="4" fill="none" stroke="#1E3A5F" stroke-width="2.2"/>
+            <rect x="63" y="51" width="15" height="10" rx="4" fill="none" stroke="#1E3A5F" stroke-width="2.2"/>
+            <line x1="57" y1="56" x2="63" y2="56" stroke="#1E3A5F" stroke-width="2"/>
+            <circle cx="50" cy="56" r="2.3" fill="#2D3142"/>
+            <circle cx="70" cy="56" r="2.3" fill="#2D3142"/>
+            <path d="M53 66 Q60 71 67 66" stroke="#C96A5B" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+            <path d="M84 58 Q81 68 70 69" stroke="#F2B705" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <circle cx="69" cy="69" r="2.5" fill="#F2B705"/>
+          </svg>
+        </span>
+        <span class="fab-text">
+          <strong>AIアナリストと画面分析</strong>
+          <small>ハルカ（グラフ自動操作対応）</small>
+        </span>
+      </button>
+    </div>
+
+    <div class="ai-panel hidden" id="aiPanel" role="region" aria-label="AIデータアナリスト ハルカ">
+      <div class="ai-panel-header">
+        <div class="ai-profile">
+          <div class="avatar-ring" id="harukaAvatarRing">
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="harukaBgLg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E3F2FD"/>
+                  <stop offset="100%" stop-color="#FFF3D6"/>
+                </linearGradient>
+              </defs>
+              <circle cx="60" cy="60" r="58" fill="url(#harukaBgLg)"/>
+              <path d="M26 60 C26 28 42 16 60 16 C78 16 94 28 94 60 L90 88 C82 96 38 96 30 88 Z" fill="#2D3142"/>
+              <path d="M24 112 C28 90 42 84 60 84 C78 84 92 90 96 112 Z" fill="#1E3A5F"/>
+              <path d="M49 84 L60 100 L71 84 Z" fill="#FFFFFF"/>
+              <rect x="53" y="72" width="14" height="15" rx="6" fill="#FCD9C5"/>
+              <ellipse cx="60" cy="56" rx="21" ry="23" fill="#FDE2D2"/>
+              <path d="M38 48 C41 30 53 24 65 25 C77 26 83 36 83 49 C74 41 67 38 59 39 C51 40 44 43 38 48 Z" fill="#2D3142"/>
+              <rect x="42" y="51" width="15" height="10" rx="4" fill="none" stroke="#1E3A5F" stroke-width="2.2"/>
+              <rect x="63" y="51" width="15" height="10" rx="4" fill="none" stroke="#1E3A5F" stroke-width="2.2"/>
+              <line x1="57" y1="56" x2="63" y2="56" stroke="#1E3A5F" stroke-width="2"/>
+              <circle cx="50" cy="56" r="2.3" fill="#2D3142"/>
+              <circle cx="70" cy="56" r="2.3" fill="#2D3142"/>
+              <path d="M53 66 Q60 71 67 66" stroke="#C96A5B" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+              <path d="M84 58 Q81 68 70 69" stroke="#F2B705" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <circle cx="69" cy="69" r="2.5" fill="#F2B705"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ai-name">ハルカ <span class="ai-role">AIデータアナリスト</span></div>
+            <div class="ai-status" id="aiStatusText">待機中・声でグラフ操作できます</div>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="minimizeAiPanelBtn" aria-label="折りたたむ">─</button>
+      </div>
+
+      <div class="ai-panel-body">
+        <div id="aiIdleControls">
+          <p class="ai-intro">
+            このタブを画面共有しながら話しかけると、ハルカが<strong>フィルター変更・グラフ切替・原因メモ照会</strong>まで自動で実行します。
+          </p>
+          <label class="voice-select-row">
+            <span>声のタイプ</span>
+            <select id="voiceSelect">
+              <option value="marin" selected>Marin（落ち着いて自然な声）</option>
+              <option value="coral">Coral（明るく親しみやすい声）</option>
+              <option value="alloy">Alloy（ニュートラルな声）</option>
+            </select>
+          </label>
+          <button type="button" class="btn-ai-start" id="startScreenVoiceBtn">
+            🖥️ 画面共有＋音声で分析をはじめる
+          </button>
+          <button type="button" class="btn-ai-sub" id="startVoiceOnlyBtn">
+            🎙️ 音声のみで分析をはじめる
+          </button>
+        </div>
+
+        <div id="aiActiveControls" class="hidden">
+          <div class="thinking-banner hidden" id="thinkingBanner">
+            <span class="spinner-dot"></span>
+            <span id="thinkingText">📊 グラフ操作・データ分析中…</span>
+          </div>
+          <div class="preview-wrap hidden" id="screenPreviewWrap">
+            <div class="preview-label">🔴 共有中のダッシュボード画面</div>
+            <video id="screenPreview" autoplay muted playsinline></video>
+          </div>
+          <div class="call-controls">
+            <button type="button" class="ctrl-btn" id="toggleMuteBtn">🎙️ ミュート</button>
+            <button type="button" class="ctrl-btn" id="toggleScreenBtn">🖥️ 画面共有ON</button>
+            <button type="button" class="ctrl-btn ctrl-end" id="endSessionBtn">⏹ 終了</button>
+          </div>
+          <div class="transcript-box">
+            <div class="transcript-head">会話＆AI操作ログ</div>
+            <div class="transcript-list" id="transcriptList"></div>
+          </div>
+        </div>
+
+        <div class="ai-error hidden" id="aiErrorBox"></div>
+      </div>
+
+      <audio id="remoteAudio" autoplay playsinline></audio>
+    </div>
+  </div>
+
+  <script src="/dashboard.js"></script>
+  <script src="/live-bi-agent.js"></script>
+</body>
+</html>

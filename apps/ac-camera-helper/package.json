@@ -1,0 +1,13 @@
+{
+  "name": "gpt-live-ac-helper",
+  "version": "1.0.0",
+  "description": "Mobile-first iPhone Safari camera + voice air conditioner troubleshooting assistant powered by Microsoft Foundry GPT-Live-1.2",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@azure/identity": "^4.10.0",
+    "express": "^5.1.0"
+  }
+}

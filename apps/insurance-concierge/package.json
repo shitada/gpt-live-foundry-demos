@@ -1,0 +1,13 @@
+{
+  "name": "gpt-live-insurance-demo",
+  "version": "1.0.0",
+  "description": "Microsoft Foundry GPT-Live-1.2 WebRTC screen-sharing & voice assistant demo for an auto insurance application wizard",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@azure/identity": "^4.10.0",
+    "express": "^5.1.0"
+  }
+}

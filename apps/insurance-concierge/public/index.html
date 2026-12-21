@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>あんしんダイレクト自動車保険｜お見積り・お申込みデモ（GPT-Live-1.2 画面共有AI相談）</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🛡️</div>
+        <div>
+          <div class="brand-name">あんしんダイレクト自動車保険</div>
+          <div class="brand-sub">オンライン見積り・申込シミュレーション（デモ）</div>
+        </div>
+      </div>
+      <div class="header-badge">
+        <span class="badge-dot"></span>
+        GPT-Live-1.2 画面共有×音声サポート体験デモ
+      </div>
+    </div>
+  </header>
+
+  <nav class="stepper-wrap" aria-label="お見積りステップ">
+    <ol class="stepper" id="stepper">
+      <li class="step-item active" data-step="1">
+        <button type="button" class="step-btn" data-go-step="1">
+          <span class="step-num">1</span>
+          <span class="step-label">お車・等級条件</span>
+        </button>
+      </li>
+      <li class="step-item" data-step="2">
+        <button type="button" class="step-btn" data-go-step="2">
+          <span class="step-num">2</span>
+          <span class="step-label">基本補償</span>
+        </button>
+      </li>
+      <li class="step-item" data-step="3">
+        <button type="button" class="step-btn" data-go-step="3">
+          <span class="step-num">3</span>
+          <span class="step-label">車両保険・特約</span>
+        </button>
+      </li>
+      <li class="step-item" data-step="4">
+        <button type="button" class="step-btn" data-go-step="4">
+          <span class="step-num">4</span>
+          <span class="step-label">見積り確認・申込</span>
+        </button>
+      </li>
+    </ol>
+  </nav>
+
+  <main class="main-layout">
+    <section class="form-column">
+      <!-- STEP 1 -->
+      <div class="step-panel active" id="step-1" data-step-panel="1">
+        <div class="panel-header">
+          <span class="step-tag">STEP 1 / 4</span>
+          <h1>お車・ノンフリート等級・運転者の条件</h1>
+          <p class="panel-desc">ご契約のお車情報と、記名被保険者・等級・運転者の範囲をご選択ください。専門用語で迷ったら右下の「あおい」に話しかけてご相談いただけます。</p>
+        </div>
+
+        <div class="card">
+          <h2>車両基本情報</h2>
+          <div class="grid-2">
+            <label class="field">
+              <span class="field-label">車種・モデル</span>
+              <select id="carModel" data-field="carModel">
+                <option value="prius">トヨタ プリウス（ZVW60・ハイブリッド）</option>
+                <option value="nbox">ホンダ N-BOX（JF5・軽自動車）</option>
+                <option value="harrier">トヨタ ハリアー（MXUA80・SUV）</option>
+                <option value="freed">ホンダ フリード（GT系・ミニバン）</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">初度登録（届出）年</span>
+              <select id="carYear" data-field="carYear">
+                <option value="2026">2026年（新車・初度登録1年未満）</option>
+                <option value="2024" selected>2024年（登録2年）</option>
+                <option value="2021">2021年（登録5年）</option>
+                <option value="2017">2017年（登録9年）</option>
+              </select>
+            </label>
+          </div>
+          <label class="checkbox-card">
+            <input type="checkbox" id="aebDiscount" data-field="aebDiscount" checked />
+            <div>
+              <strong>AEB（衝突被害軽減ブレーキ）割引を適用する</strong>
+              <span class="field-hint">型式別料率クラス対象車かつ自動ブレーキ装着車の場合、保険料が約9%割引されます。</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="card">
+          <h2>ノンフリート等級・事故有係数</h2>
+          <div class="grid-2">
+            <label class="field">
+              <span class="field-label">現在のノンフリート等級 <span class="term-pill">専門用語</span></span>
+              <select id="grade" data-field="grade">
+                <option value="6">6等級（新規・セカンドカー以外）</option>
+                <option value="7">7等級（セカンドカー割引適用等）</option>
+                <option value="10">10等級</option>
+                <option value="14" selected>14等級</option>
+                <option value="18">18等級</option>
+                <option value="20">20等級（最大割引）</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">事故有係数適用期間 <span class="term-pill">専門用語</span></span>
+              <select id="accidentPeriod" data-field="accidentPeriod">
+                <option value="0" selected>0年（無事故係数適用）</option>
+                <option value="1">1年（事故有係数適用）</option>
+                <option value="2">2年（事故有係数適用）</option>
+                <option value="3">3年（3等級ダウン事故直後等）</option>
+                <option value="6">6年（上限）</option>
+              </select>
+              <span class="field-hint">同じ等級でも「無事故」と「事故有」で割引率が大きく異なります。</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>記名被保険者・運転者の条件</h2>
+          <div class="grid-2">
+            <label class="field">
+              <span class="field-label">運転者年齢条件</span>
+              <select id="ageCondition" data-field="ageCondition">
+                <option value="all">全年齢補償（年齢を問わず補償）</option>
+                <option value="21">21歳以上補償</option>
+                <option value="26" selected>26歳以上補償</option>
+                <option value="35">35歳以上補償</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">運転者の範囲（限定特約）</span>
+              <select id="driverScope" data-field="driverScope">
+                <option value="self">本人限定</option>
+                <option value="spouse" selected>本人・配偶者限定</option>
+                <option value="family">家族限定（同居親族・別居未婚の子）</option>
+                <option value="unlimited">限定なし（友人・別居の既婚子も可）</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">記名被保険者の免許証の色</span>
+              <select id="licenseColor" data-field="licenseColor">
+                <option value="gold" selected>ゴールド免許</option>
+                <option value="blue">ブルー免許</option>
+                <option value="green">グリーン免許</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">主な使用目的・年間予想走行距離</span>
+              <select id="usagePurpose" data-field="usagePurpose">
+                <option value="leisure_5000" selected>日常・レジャー（5,000km以下）</option>
+                <option value="commute_10000">通勤・通学（10,000km以下）</option>
+                <option value="commute_15000">通勤・通学（15,000km以下）</option>
+                <option value="business">業務使用（年間15回以上）</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <span></span>
+          <button type="button" class="btn btn-primary" data-go-step="2">次へ：基本補償を選ぶ →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-panel" id="step-2" data-step-panel="2">
+        <div class="panel-header">
+          <span class="step-tag">STEP 2 / 4</span>
+          <h1>基本補償（相手方への賠償・ご自身のケガ）</h1>
+          <p class="panel-desc">相手方への賠償と、ご自身・同乗者のケガに対する補償内容を選びます。「人身傷害」と「搭乗者傷害」の違いなど、気になる点はそのまま声で聞いてみてください。</p>
+        </div>
+
+        <div class="card">
+          <h2>相手方への賠償（対人・対物）</h2>
+          <div class="grid-2">
+            <label class="field">
+              <span class="field-label">対人賠償保険</span>
+              <select id="bodilyInjury" data-field="bodilyInjury">
+                <option value="unlimited" selected>無制限（推奨）</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">対物賠償保険</span>
+              <select id="propertyDamage" data-field="propertyDamage">
+                <option value="unlimited" selected>無制限（推奨）</option>
+                <option value="2000">2,000万円</option>
+              </select>
+            </label>
+          </div>
+          <label class="checkbox-card">
+            <input type="checkbox" id="propertyExcess" data-field="propertyExcess" checked />
+            <div>
+              <strong>対物超過修理費用特約（限度額50万円）を付帯する <span class="term-pill">専門用語</span></strong>
+              <span class="field-hint">相手車両の修理費が「時価額」を上回った場合、差額を50万円まで補償します。古い車との事故で揉めにくくなります。</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="card">
+          <h2>ご自身・同乗者のケガ（人身傷害・搭乗者傷害）</h2>
+          <div class="grid-2">
+            <label class="field">
+              <span class="field-label">人身傷害保険の保険金額 <span class="term-pill">専門用語</span></span>
+              <select id="personalInjuryAmount" data-field="personalInjuryAmount">
+                <option value="3000">3,000万円</option>
+                <option value="5000" selected>5,000万円</option>
+                <option value="10000">1億円</option>
+                <option value="unlimited">無制限</option>
+              </select>
+              <span class="field-hint">過失割合にかかわらず、治療費・休業損害・慰謝料などの実損額を補償します。</span>
+            </label>
+            <label class="field">
+              <span class="field-label">人身傷害の補償範囲 <span class="term-pill">迷いやすい</span></span>
+              <select id="personalInjuryScope" data-field="personalInjuryScope">
+                <option value="in_car_only" selected>車内のみ補償特約あり（契約車両搭乗中のみ）</option>
+                <option value="wide">車内・車外ともに補償（歩行中・自転車乗用中・他車搭乗中も含む）</option>
+              </select>
+              <span class="field-hint">ご家族に別の自動車保険がある場合は重複に注意が必要です。</span>
+            </label>
+          </div>
+
+          <label class="checkbox-card">
+            <input type="checkbox" id="passengerInjury" data-field="passengerInjury" />
+            <div>
+              <strong>搭乗者傷害保険（部位・症状別定額払）を追加する <span class="term-pill">専門用語</span></strong>
+              <span class="field-hint">人身傷害保険とは別枠で、入通院日数やケガの部位に応じた定額の一時金を受け取れます（例：骨折で20万円など）。</span>
+            </div>
+          </label>
+
+          <div class="info-banner">
+            <strong>無保険車傷害保険（自動付帯）</strong>：相手方が任意保険未加入・当て逃げ等で十分な賠償を受けられない場合、死亡・後遺障害に対して最大2億円まで補償されます。
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn btn-secondary" data-go-step="1">← 戻る：お車・等級条件</button>
+          <button type="button" class="btn btn-primary" data-go-step="3">次へ：車両保険・特約を選ぶ →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-panel" id="step-3" data-step-panel="3">
+        <div class="panel-header">
+          <span class="step-tag">STEP 3 / 4</span>
+          <h1>車両保険・免責金額・各種特約</h1>
+          <p class="panel-desc">保険料への影響が最も大きく、用語も分かりにくいパートです。「一般条件とエコノミーの違い」「免責 0-10万円の意味」「必要な特約」など、画面を見ながらご相談ください。</p>
+        </div>
+
+        <div class="card">
+          <h2>車両保険（ご契約のお車の修理費）</h2>
+          <div class="radio-cards" role="radiogroup" aria-label="車両保険のタイプ">
+            <label class="radio-card">
+              <input type="radio" name="vehicleType" value="general" data-field="vehicleType" checked />
+              <div>
+                <strong>一般条件（フルカバー）</strong>
+                <span class="field-hint">車対車・盗難・台風・飛来物に加え、<strong>単独事故（電柱への衝突等）・当て逃げ・自転車との接触</strong>も補償。</span>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="vehicleType" value="economy" data-field="vehicleType" />
+              <div>
+                <strong>エコノミー（車対車＋限定A） <span class="term-pill">専門用語</span></strong>
+                <span class="field-hint">車同士の衝突・盗難・火災・台風等は補償。<strong>単独事故・当て逃げは補償対象外</strong>ですが保険料を抑えられます。</span>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="vehicleType" value="none" data-field="vehicleType" />
+              <div>
+                <strong>車両保険なし</strong>
+                <span class="field-hint">ご自身の車の修理費は自己負担となります。保険料を大幅に節約できます。</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="grid-2 mt-16" id="vehicleDetailsRow">
+            <label class="field">
+              <span class="field-label">車両保険金額（設定上限）</span>
+              <select id="vehicleAmount" data-field="vehicleAmount">
+                <option value="100">100万円</option>
+                <option value="200">200万円</option>
+                <option value="300" selected>300万円</option>
+                <option value="450">450万円</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">免責金額（自己負担額） <span class="term-pill">迷いやすい</span></span>
+              <select id="deductible" data-field="deductible">
+                <option value="0-0">0-0万円（1回目・2回目以降とも自己負担なし）</option>
+                <option value="0-10" selected>0-10万円（車対車免ゼロ特約付）</option>
+                <option value="5-10">5-10万円（1回目5万円／2回目以降10万円）</option>
+                <option value="10-10">10-10万円（毎回10万円自己負担）</option>
+              </select>
+              <span class="field-hint">「5-10万円」は1回目の事故で5万円、2回目以降で10万円を自己負担する設定です。</span>
+            </label>
+          </div>
+
+          <div class="grid-2 mt-12" id="vehicleRidersRow">
+            <label class="checkbox-card">
+              <input type="checkbox" id="newCarValueRider" data-field="newCarValueRider" />
+              <div>
+                <strong>車両新価保険特約（新価特約） <span class="term-pill">専門用語</span></strong>
+                <span class="field-hint">全損や修理費が新車価格の50%以上になった際、時価ではなく新車買替費用を補償。</span>
+              </div>
+            </label>
+            <label class="checkbox-card">
+              <input type="checkbox" id="rentalCarRider" data-field="rentalCarRider" checked />
+              <div>
+                <strong>レンタカー費用特約（日額5,000円・最大30日）</strong>
+                <span class="field-hint">事故・故障で入庫中の代車費用を補償します。</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>おすすめの特約（オプション）</h2>
+          <div class="grid-2">
+            <label class="field">
+              <span class="field-label">弁護士費用特約 <span class="term-pill">人気</span></span>
+              <select id="lawyerRider" data-field="lawyerRider">
+                <option value="none">なし</option>
+                <option value="auto" selected>自動車事故のみ補償（限度額300万円）</option>
+                <option value="auto_daily">自動車＋日常生活の事故も補償</option>
+              </select>
+              <span class="field-hint">もらい事故（過失割合0:100）では保険会社が示談交渉できないため、弁護士依頼費用をカバーします。</span>
+            </label>
+            <label class="field">
+              <span class="field-label">ファミリーバイク特約 <span class="term-pill">専門用語</span></span>
+              <select id="familyBikeRider" data-field="familyBikeRider">
+                <option value="none" selected>なし</option>
+                <option value="jison">自損傷害型（単独事故は定額補償）</option>
+                <option value="jinshin">人身傷害型（単独事故も実損補償）</option>
+              </select>
+              <span class="field-hint">125cc以下の原付バイクの事故を補償。使用しても翌年の等級は下がりません。</span>
+            </label>
+          </div>
+
+          <div class="grid-2 mt-12">
+            <label class="checkbox-card">
+              <input type="checkbox" id="personalLiabilityRider" data-field="personalLiabilityRider" checked />
+              <div>
+                <strong>個人賠償責任特約（国内無制限・示談交渉付）</strong>
+                <span class="field-hint">自転車事故や買い物中の破損など、日常生活の賠償事故をご家族全員分カバー。</span>
+              </div>
+            </label>
+            <label class="checkbox-card">
+              <input type="checkbox" id="otherCarRider" data-field="otherCarRider" checked />
+              <div>
+                <strong>他車運転特約（自動付帯）</strong>
+                <span class="field-hint">友人等から一時的に借りた車を運転中の事故も、ご自身の保険から優先補償します。</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn btn-secondary" data-go-step="2">← 戻る：基本補償</button>
+          <button type="button" class="btn btn-primary" data-go-step="4">次へ：見積り確認・申込へ →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step-panel" id="step-4" data-step-panel="4">
+        <div class="panel-header">
+          <span class="step-tag">STEP 4 / 4</span>
+          <h1>お見積り内容の確認・重要事項チェック</h1>
+          <p class="panel-desc">選択いただいた補償内容と割引内訳をご確認ください。最後に見直しポイントがないか「あおい」にチェックしてもらうのもおすすめです。</p>
+        </div>
+
+        <div class="card">
+          <h2>選択内容と保険料の内訳</h2>
+          <table class="breakdown-table" id="breakdownTable">
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th>選択内容</th>
+                <th class="num">年間金額目安</th>
+              </tr>
+            </thead>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+          <div class="total-row">
+            <div>
+              <div class="total-label">年間保険料（一括払）</div>
+              <div class="total-sub">月払（12回）の目安：<strong id="step4Monthly">-</strong>／月</div>
+            </div>
+            <div class="total-price" id="step4Annual">-</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>重要事項・告知チェック（デモ確認）</h2>
+          <div class="check-stack">
+            <label class="checkbox-card">
+              <input type="checkbox" id="confirmOwner" data-field="confirmOwner" />
+              <div>
+                <strong>記名被保険者と車両所有者の関係を確認しました</strong>
+                <span class="field-hint">記名被保険者（主に運転する方）と車検証上の所有者が異なる場合、告知が必要です。</span>
+              </div>
+            </label>
+            <label class="checkbox-card">
+              <input type="checkbox" id="confirmAccidentHistory" data-field="confirmAccidentHistory" />
+              <div>
+                <strong>過去13ヶ月以内の保険使用歴・事故有係数適用期間に相違ありません</strong>
+                <span class="field-hint">告知内容に相違があると、契約解除や保険金不払いの対象となる場合があります。</span>
+              </div>
+            </label>
+            <label class="checkbox-card">
+              <input type="checkbox" id="confirmDuplicate" data-field="confirmDuplicate" />
+              <div>
+                <strong>弁護士費用特約・個人賠償責任特約・人身傷害（車外）の重複がないか確認しました</strong>
+                <span class="field-hint">ご家族の別契約・火災保険・クレジットカード付帯保険と重複していないか確認してください。</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn btn-secondary" data-go-step="3">← 戻る：車両保険・特約</button>
+          <button type="button" class="btn btn-accent" id="submitDemoBtn">この内容でデモ申込を完了する</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT STICKY SUMMARY -->
+    <aside class="summary-column">
+      <div class="summary-card">
+        <div class="summary-head">
+          <span>リアルタイム見積り</span>
+          <span class="pill-green">ネット割 12,000円適用</span>
+        </div>
+        <div class="summary-price-block">
+          <div class="price-annual" id="sidebarAnnual">¥58,400<span class="unit">/年</span></div>
+          <div class="price-monthly">月払目安 <strong id="sidebarMonthly">¥5,120</strong>/月</div>
+        </div>
+        <dl class="summary-list" id="sidebarSummaryList"></dl>
+        <div class="summary-tip">
+          <strong>💡 相談のヒント</strong>
+          <p>「今選んでる免責0-10万円って何？」「車両保険をエコノミーにするとどう変わる？」「特約で削れるものは？」など、画面を見せながら声で聞けます。</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- DEMO COMPLETE MODAL -->
+  <div class="modal-backdrop hidden" id="completeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-icon">🎉</div>
+      <h2 id="modalTitle">デモお申込みが完了しました</h2>
+      <p>こちらは GPT-Live-1.2 音声＋画面共有サポートの体験用デモサイトです。実際の保険契約や個人情報の送信は行われていません。</p>
+      <div class="modal-summary" id="modalSummary"></div>
+      <button type="button" class="btn btn-primary" id="closeModalBtn">画面に戻る</button>
+    </div>
+  </div>
+
+  <!-- FLOATING AI CONCIERGE WIDGET (AOI) -->
+  <div class="ai-widget" id="aiWidget">
+    <!-- Minimized Launcher -->
+    <div class="ai-launcher" id="aiLauncher">
+      <div class="ai-bubble" id="aiBubble">
+        迷ったら画面を一緒に見ながら<br />ご相談できますよ♪
+      </div>
+      <button type="button" class="ai-fab" id="openAiPanelBtn" aria-label="AIと画面共有して相談">
+        <span class="aoi-avatar aoi-avatar-sm" aria-hidden="true">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgGradSm" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFE6D5"/>
+                <stop offset="100%" stop-color="#D8F3EC"/>
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="58" fill="url(#bgGradSm)"/>
+            <!-- Hair back -->
+            <path d="M24 62 C22 30 40 16 60 16 C80 16 98 30 96 62 L94 94 C86 102 34 102 26 94 Z" fill="#5A3E36"/>
+            <!-- Shoulders / cardigan -->
+            <path d="M24 112 C28 90 42 84 60 84 C78 84 92 90 96 112 Z" fill="#2A9D8F"/>
+            <path d="M48 84 L60 100 L72 84 Z" fill="#FFFFFF"/>
+            <!-- Neck -->
+            <rect x="53" y="72" width="14" height="15" rx="6" fill="#FCD9C5"/>
+            <!-- Face -->
+            <ellipse cx="60" cy="56" rx="22" ry="24" fill="#FDE2D2"/>
+            <!-- Bangs -->
+            <path d="M36 49 C39 30 52 24 64 25 C77 26 84 36 84 50 C76 41 68 38 60 39 C51 40 43 44 36 49 Z" fill="#5A3E36"/>
+            <!-- Eyes (warm smiling) -->
+            <circle cx="51" cy="56" r="2.7" fill="#3B2A26"/>
+            <circle cx="69" cy="56" r="2.7" fill="#3B2A26"/>
+            <circle cx="52" cy="55" r="0.9" fill="#FFFFFF"/>
+            <circle cx="70" cy="55" r="0.9" fill="#FFFFFF"/>
+            <!-- Blush -->
+            <ellipse cx="44" cy="61" rx="4" ry="2.2" fill="#F4A29E" opacity="0.55"/>
+            <ellipse cx="76" cy="61" rx="4" ry="2.2" fill="#F4A29E" opacity="0.55"/>
+            <!-- Warm smile -->
+            <path d="M53 65 Q60 71 67 65" stroke="#C96A5B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <!-- Headset -->
+            <path d="M35 55 C35 30 85 30 85 55" stroke="#264653" stroke-width="3" fill="none"/>
+            <rect x="31" y="51" width="6" height="12" rx="3" fill="#264653"/>
+            <rect x="83" y="51" width="6" height="12" rx="3" fill="#264653"/>
+            <path d="M85 62 Q82 70 70 70" stroke="#264653" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <circle cx="69" cy="70" r="2.5" fill="#E76F51"/>
+          </svg>
+        </span>
+        <span class="fab-text">
+          <strong>AIと画面共有して相談</strong>
+          <small>コンシェルジュ あおい</small>
+        </span>
+      </button>
+    </div>
+
+    <!-- Expanded Panel -->
+    <div class="ai-panel hidden" id="aiPanel" role="region" aria-label="AIコンシェルジュ あおい">
+      <div class="ai-panel-header">
+        <div class="ai-profile">
+          <div class="aoi-avatar-ring" id="aoiAvatarRing">
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bgGradLg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFE6D5"/>
+                  <stop offset="100%" stop-color="#D8F3EC"/>
+                </linearGradient>
+              </defs>
+              <circle cx="60" cy="60" r="58" fill="url(#bgGradLg)"/>
+              <path d="M24 62 C22 30 40 16 60 16 C80 16 98 30 96 62 L94 94 C86 102 34 102 26 94 Z" fill="#5A3E36"/>
+              <path d="M24 112 C28 90 42 84 60 84 C78 84 92 90 96 112 Z" fill="#2A9D8F"/>
+              <path d="M48 84 L60 100 L72 84 Z" fill="#FFFFFF"/>
+              <rect x="53" y="72" width="14" height="15" rx="6" fill="#FCD9C5"/>
+              <ellipse cx="60" cy="56" rx="22" ry="24" fill="#FDE2D2"/>
+              <path d="M36 49 C39 30 52 24 64 25 C77 26 84 36 84 50 C76 41 68 38 60 39 C51 40 43 44 36 49 Z" fill="#5A3E36"/>
+              <circle cx="51" cy="56" r="2.7" fill="#3B2A26"/>
+              <circle cx="69" cy="56" r="2.7" fill="#3B2A26"/>
+              <circle cx="52" cy="55" r="0.9" fill="#FFFFFF"/>
+              <circle cx="70" cy="55" r="0.9" fill="#FFFFFF"/>
+              <ellipse cx="44" cy="61" rx="4" ry="2.2" fill="#F4A29E" opacity="0.55"/>
+              <ellipse cx="76" cy="61" rx="4" ry="2.2" fill="#F4A29E" opacity="0.55"/>
+              <path d="M53 65 Q60 71 67 65" stroke="#C96A5B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <path d="M35 55 C35 30 85 30 85 55" stroke="#264653" stroke-width="3" fill="none"/>
+              <rect x="31" y="51" width="6" height="12" rx="3" fill="#264653"/>
+              <rect x="83" y="51" width="6" height="12" rx="3" fill="#264653"/>
+              <path d="M85 62 Q82 70 70 70" stroke="#264653" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <circle cx="69" cy="70" r="2.5" fill="#E76F51"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ai-name">あおい <span class="ai-role">AI保険コンシェルジュ</span></div>
+            <div class="ai-status" id="aiStatusText">待機中・いつでも話しかけてください</div>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="minimizeAiPanelBtn" title="折りたたむ" aria-label="折りたたむ">─</button>
+      </div>
+
+      <div class="ai-panel-body">
+        <!-- Pre-call view -->
+        <div id="aiIdleControls">
+          <p class="ai-intro">
+            このタブの画面を共有しながら、声でご質問いただけます。専門用語や補償選びで迷ったら、いつでも割り込んで聞いてくださいね。
+          </p>
+          <label class="voice-select-row">
+            <span>声のタイプ</span>
+            <select id="voiceSelect">
+              <option value="marin" selected>Marin（やさしく自然な声・推奨）</option>
+              <option value="coral">Coral（明るく親しみやすい声）</option>
+              <option value="alloy">Alloy（落ち着いたニュートラルな声）</option>
+            </select>
+          </label>
+          <div class="eagerness-row">
+            <span class="eagerness-label">返答の割り込みやすさ（speech_eagerness）</span>
+            <div class="eagerness-switch" role="radiogroup" aria-label="返答の割り込みやすさ">
+              <label class="seg-opt">
+                <input type="radio" name="speechEagerness" value="low" checked />
+                <span>低（じっくり待つ）</span>
+              </label>
+              <label class="seg-opt">
+                <input type="radio" name="speechEagerness" value="medium" />
+                <span>中（標準）</span>
+              </label>
+              <label class="seg-opt">
+                <input type="radio" name="speechEagerness" value="high" />
+                <span>高（素早く返答）</span>
+              </label>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ai-start" id="startScreenVoiceBtn">
+            🖥️ 画面共有＋音声で相談をはじめる
+          </button>
+          <button type="button" class="btn btn-ai-sub" id="startVoiceOnlyBtn">
+            🎙️ 音声のみで相談をはじめる
+          </button>
+          <p class="ai-note">※「このタブ」を選ぶとこのデモ画面だけを共有できます。イヤホン利用だと割り込み停止がよりスムーズです。</p>
+        </div>
+
+        <!-- Active call view -->
+        <div id="aiActiveControls" class="hidden">
+          <div class="thinking-banner hidden" id="thinkingBanner">
+            <span class="spinner-dot" aria-hidden="true"></span>
+            <span>詳しくお調べしています…（そのまま話しかけても大丈夫ですよ）</span>
+          </div>
+          <div class="preview-wrap hidden" id="screenPreviewWrap">
+            <div class="preview-label">🔴 共有中の画面（あおいに見えています）</div>
+            <video id="screenPreview" autoplay muted playsinline></video>
+          </div>
+
+          <div class="call-controls">
+            <button type="button" class="ctrl-btn" id="toggleMuteBtn">🎙️ ミュート</button>
+            <button type="button" class="ctrl-btn" id="toggleScreenBtn">🖥️ 画面共有ON</button>
+            <button type="button" class="ctrl-btn ctrl-end" id="endSessionBtn">⏹ 終了</button>
+          </div>
+
+          <div class="transcript-box">
+            <div class="transcript-head">ライブ会話ログ</div>
+            <div class="transcript-list" id="transcriptList"></div>
+          </div>
+        </div>
+
+        <div class="ai-error hidden" id="aiErrorBox"></div>
+      </div>
+
+      <audio id="remoteAudio" autoplay playsinline></audio>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+  <script src="/live-agent.js"></script>
+</body>
+</html>

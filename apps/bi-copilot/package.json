@@ -1,0 +1,13 @@
+{
+  "name": "gpt-live-bi-copilot",
+  "version": "1.0.0",
+  "description": "Power BI-style interactive retail analytics dashboard controlled by GPT-Live-1.2 voice + screen sharing + Function Calling",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@azure/identity": "^4.10.0",
+    "express": "^5.1.0"
+  }
+}
